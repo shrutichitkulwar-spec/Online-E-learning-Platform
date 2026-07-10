@@ -1,0 +1,60 @@
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg,#F8FAFC,#EEF2FF);
+}
+
+.hero-bg::before,
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.55;
+}
+
+.hero-bg::before{
+  background:#6366F1;
+  top:-250px;
+  left:-220px;
+  animation:aurora1 18s ease-in-out infinite alternate;
+}
+
+.hero-bg::after{
+  background:#06B6D4;
+  bottom:-250px;
+  right:-220px;
+  animation:aurora2 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora1{
+0%{transform:translate(0,0) scale(1);}
+50%{transform:translate(120px,90px) scale(1.2);}
+100%{transform:translate(-80px,60px) scale(.9);}
+}
+
+@keyframes aurora2{
+0%{transform:translate(0,0) scale(1);}
+50%{transform:translate(-120px,-80px) scale(1.15);}
+100%{transform:translate(80px,-100px) scale(.9);}
+}
+
+.glass-card{
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:28px;
+    box-shadow:0 25px 60px rgba(0,0,0,.08);
+}
+
+.float{
+    animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+100%{transform:translateY(0);}
+}

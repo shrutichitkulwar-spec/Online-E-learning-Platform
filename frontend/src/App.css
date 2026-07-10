@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #F8FAFC;
+  color: #111827;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* ---------- Links ---------- */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Images ---------- */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: #4F46E5;
+  color: white;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EEF2FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366F1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4338CA;
+}
+
+/* ---------- Floating Animation ---------- */
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ---------- Fade Animation ---------- */
+.fade-up {
+  animation: fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Glass Card ---------- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.08);
+}
+
+/* ---------- Aurora Background ---------- */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #F8FAFC, #EEF2FF);
+}
+
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .45;
+}
+
+.hero-bg::before {
+  background: #6366F1;
+  top: -250px;
+  left: -200px;
+  animation: aurora1 18s ease-in-out infinite alternate;
+}
+
+.hero-bg::after {
+  background: #06B6D4;
+  right: -250px;
+  bottom: -220px;
+  animation: aurora2 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora1 {
+  0% {
+    transform: translate(0,0) scale(1);
+  }
+
+  50% {
+    transform: translate(120px,80px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(-60px,120px) scale(.9);
+  }
+}
+
+@keyframes aurora2 {
+  0% {
+    transform: translate(0,0) scale(1);
+  }
+
+  50% {
+    transform: translate(-120px,-60px) scale(1.15);
+  }
+
+  100% {
+    transform: translate(80px,-100px) scale(.95);
+  }
+}
